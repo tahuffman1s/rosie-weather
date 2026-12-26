@@ -82,7 +82,7 @@ impl UreqTransport {
             .user_agent(concat!(
                 "rosie-weather/",
                 env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/tahuffman1s/rosie-apps)"
+                " (+https://github.com/tahuffman1s/rosie-weather)"
             ))
             .timeout_connect(Duration::from_secs(10))
             .timeout_read(Duration::from_secs(20))

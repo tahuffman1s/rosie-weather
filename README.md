@@ -38,7 +38,7 @@ geocoding API (`geocoding-api.open-meteo.com/v1/search`), HTTPS, no key.
   minute per place, never two requests for the same place at once. After an error it waits 5 minutes
   before trying again by itself.
 - Privacy: the search sends only the name you type; a forecast sends only the place's coordinates.
-  The User-Agent is `rosie-weather/<version> (+https://github.com/tahuffman1s/rosie-apps)`. No IP-based
+  The User-Agent is `rosie-weather/<version> (+https://github.com/tahuffman1s/rosie-weather)`. No IP-based
   location lookup, no analytics. (Open-Meteo, like any server, sees the device's IP address.)
 
 ## Network
@@ -86,28 +86,28 @@ Nothing of that is implemented.
 
 From the simulator with recorded data (`WEATHER_DEMO=<scene>`, scripts in `sim/`):
 
-![now](../../docs/screenshots/weather-sunny.png)
-![rain](../../docs/screenshots/weather-rain.png)
-![snow](../../docs/screenshots/weather-snow.png)
-![night](../../docs/screenshots/weather-night.png)
-![10 days](../../docs/screenshots/weather-days.png)
-![places](../../docs/screenshots/weather-places.png)
-![search](../../docs/screenshots/weather-search.png)
-![not found](../../docs/screenshots/weather-notfound.png)
-![settings](../../docs/screenshots/weather-settings.png)
-![offline](../../docs/screenshots/weather-offline.png)
-![no cache](../../docs/screenshots/weather-nocache.png)
-![clock not set](../../docs/screenshots/weather-clock.png)
-![error](../../docs/screenshots/weather-error.png)
-![first start](../../docs/screenshots/weather-empty.png)
-![12 h, °F](../../docs/screenshots/weather-h12.png)
+![now](docs/screenshots/weather-sunny.png)
+![rain](docs/screenshots/weather-rain.png)
+![snow](docs/screenshots/weather-snow.png)
+![night](docs/screenshots/weather-night.png)
+![10 days](docs/screenshots/weather-days.png)
+![places](docs/screenshots/weather-places.png)
+![search](docs/screenshots/weather-search.png)
+![not found](docs/screenshots/weather-notfound.png)
+![settings](docs/screenshots/weather-settings.png)
+![offline](docs/screenshots/weather-offline.png)
+![no cache](docs/screenshots/weather-nocache.png)
+![clock not set](docs/screenshots/weather-clock.png)
+![error](docs/screenshots/weather-error.png)
+![first start](docs/screenshots/weather-empty.png)
+![12 h, °F](docs/screenshots/weather-h12.png)
 
 Regenerate one (scenes: sunny, rain, snow, snow-night, night, days, places, search, search-kb,
 notfound, settings, confirm, offline, nocache, clock, error, empty, h12):
 
 ```
 ROSIE_PLATFORM=sim ROSIE_APP_DATA=$(mktemp -d) ROSIE_SIM_ROOT=$(mktemp -d) WEATHER_DEMO=rain \
-  ROSIE_SIM_SCRIPT=apps/weather/sim/rain.txt ROSIE_SIM_OUT=out.png cargo run -p rosie-weather
+  ROSIE_SIM_SCRIPT=sim/rain.txt ROSIE_SIM_OUT=out.png cargo run -p rosie-weather
 ```
 
 Demo scenes read the fixtures from the source tree and never use the network. Without
@@ -134,3 +134,10 @@ per size), `ui` (screens, chart and row widgets, demo scenes).
 
 Sim only; not yet run on the device. The weather glyphs and the tile icon are original artwork for
 this repository (AGPL-3.0-or-later).
+
+## Releases
+
+A push to `main` with a new version in `app.toml` (and the same in `Cargo.toml`) is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.
